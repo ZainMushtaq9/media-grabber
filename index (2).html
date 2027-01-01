@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Grabber</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef1f8;--ink:#17213f;--go:#2944d1}
+@media(prefers-color-scheme:dark){:root{--bg:#121933;--ink:#eef1f8;--go:#5a72f0}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:12vh 1.25rem}
+h1{font-size:2.6rem;line-height:1.1}
+input,select,button{box-sizing:border-box;width:100%;font:inherit;padding:.9rem;margin-top:.75rem;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+button{background:var(--go);border-color:var(--go);color:#fff;font-weight:700}
+.error{border-left:4px solid #d33;padding-left:.75rem;overflow-wrap:anywhere}
+</style>
+<main>
+<h1>Save a video from a link</h1>
+<p>Download only what you own or have permission to save.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/download">
+<input name="url" type="url" placeholder="Paste the link" aria-label="Link" required>
+<select name="mode" aria-label="Format"><option value="video">Video or photos</option><option value="audio">Audio (MP3)</option></select>
+<button>Download</button>
+</form>
+<p>Large files can take a few minutes. Keep this page open.</p>
+</main>
